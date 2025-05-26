@@ -1,0 +1,63 @@
+[gd_scene load_steps=3 format=3 uid="uid://ddhehk4nkwtst"]
+
+[ext_resource type="Texture2D" uid="uid://1afyxys56x0m" path="res://assets/ingame_items/icons/shield_03b.png" id="1_4jbfh"]
+[ext_resource type="Script" uid="uid://ddtalcluwb1rt" path="res://gd/store_button.gd" id="2_77h11"]
+
+[node name="store_button" type="Button"]
+offset_right = 150.0
+offset_bottom = 180.0
+theme_override_font_sizes/font_size = 26
+icon = ExtResource("1_4jbfh")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("2_77h11")
+
+[node name="cost" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -91.0
+offset_top = -36.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+text = "10$"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="qunatity" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.0
+offset_top = -22.5
+offset_right = 27.0
+offset_bottom = 22.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 32
+text = "10x"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="type" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 16
+text = "Pile of reviven"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

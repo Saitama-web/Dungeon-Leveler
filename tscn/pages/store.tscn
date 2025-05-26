@@ -1,0 +1,171 @@
+[gd_scene load_steps=5 format=3 uid="uid://bwfstgt6pqpbr"]
+
+[ext_resource type="Script" uid="uid://h2woifeq1rln" path="res://gd/store.gd" id="1_15h7w"]
+[ext_resource type="Texture2D" uid="uid://bckuvena2bqy7" path="res://assets/ingame_items/icons/coin_01d.png" id="2_hnivj"]
+[ext_resource type="Texture2D" uid="uid://c4urinqaka53n" path="res://assets/ingame_items/icons/gem_01d.png" id="3_6xbk6"]
+[ext_resource type="Texture2D" uid="uid://1afyxys56x0m" path="res://assets/ingame_items/icons/shield_03b.png" id="4_m5a2d"]
+
+[node name="store" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_15h7w")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.461735, 0.808318, 1)
+
+[node name="Label" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 427.0
+offset_top = 293.0
+offset_right = 762.0
+offset_bottom = 360.0
+theme_override_font_sizes/font_size = 48
+text = "coming soon..."
+
+[node name="item" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="back" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1048.0
+offset_top = 16.0
+offset_right = 1129.0
+offset_bottom = 69.0
+theme_override_font_sizes/font_size = 32
+text = "back"
+
+[node name="coins" type="Button" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 949.0
+offset_top = 128.0
+offset_right = 1096.0
+offset_bottom = 167.0
+metadata/_edit_group_ = true
+
+[node name="Panel" type="Panel" parent="coins"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="coins/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="coins"]
+position = Vector2(28, 16)
+scale = Vector2(4.05469, 4.29688)
+texture = ExtResource("2_hnivj")
+
+[node name="gems" type="Button" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 945.0
+offset_top = 239.0
+offset_right = 1092.0
+offset_bottom = 278.0
+metadata/_edit_group_ = true
+
+[node name="Panel" type="Panel" parent="gems"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="gems/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="gems"]
+position = Vector2(30.5, 13)
+scale = Vector2(2.96875, 2.8125)
+texture = ExtResource("3_6xbk6")
+
+[node name="reviven" type="Button" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 943.0
+offset_top = 353.0
+offset_right = 1090.0
+offset_bottom = 392.0
+metadata/_edit_group_ = true
+
+[node name="Panel" type="Panel" parent="reviven"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="reviven/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="reviven"]
+position = Vector2(32, 6)
+scale = Vector2(2.5586, 2.33594)
+texture = ExtResource("4_m5a2d")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="pressed" from="back" to="." method="_on_back_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
