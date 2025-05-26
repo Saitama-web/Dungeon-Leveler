@@ -9,7 +9,7 @@ var mouse_pos:Vector2
 var item
 var clicked=false
 var aclicked=false
-var clicked_item_count:int = -1
+#var clicked_item_count:int = -1
 var inv_limit=g.inv_capacity
 var equ_limit=3
 var items_total=[]
@@ -24,9 +24,6 @@ var weapon_equipped = false
 var artifact_equipped = false
 var armour_equipped = false
 var equipped_item_pos = -1
-#var armour_pos = Vector2(256,176)
-#var weapon_pos = Vector2(256,368)
-#var artifact_pos = Vector2(96,272)
 @onready var armour_pos = $equ/armour.position-Vector2(48,48)
 @onready var weapon_pos = $equ/weapon.position-Vector2(48,48)
 @onready var pendant_pos = $equ/pendant.position-Vector2(48,48)
@@ -62,62 +59,31 @@ func set_rect():
 	equ_rect = Rect2($equ.global_position,$equ.size)
 	inv_rect = Rect2($inv.global_position,$inv.size)
 
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("click"):
-		clicked_item_count=-1
-		click_pos=get_global_mouse_position()
-		if inv_rect.has_point(click_pos):
-			$item_stats/Control/remove.hide()
-			var breaked= false
-			for child in inv.get_children():
-				for child2 in child.get_children():
-					clicked_item_count+=1
-					if child2.clicked:
-						if $item_stats/Control/equip.disabled:
-							$item_stats/Control/equip.disabled=false
-						if $item_stats/Control/enhance.disabled:
-							$item_stats/Control/enhance.disabled=false
-						clicked_item_pos=clicked_item_count
-						clicked=true
-						update_label(child2.details)
-						breaked=true
-						break
-				if breaked:
-					break
-
-		elif equ_rect.has_point(click_pos):
-			if $item_stats/Control/equip.disabled==false:
-				$item_stats/Control/equip.disabled = true
-			for child in equ.get_children():
-				clicked_item_count+=1
-				if child.clicked:
-					equipped_item_pos=clicked_item_count
-					update_label(child.details)
-					$item_stats/Control/remove.show()
-					if child.details["type"]!="weapon":
-						$item_stats/Control/remove.disabled=false
-					else:
-						$item_stats/Control/remove.disabled=true
-					if $item_stats/Control/enhance.disabled:
-						$item_stats/Control/enhance.disabled=false
-					break
+func item_clicked(data,index,status):
+	if !status:
+		clicked_item_pos=index
+		$item_stats/Control/remove.hide()
+		$item_stats/Control/equip.disabled=false
+		$item_stats/Control/enhance.disabled=false
+		update_label(data)
+	else:
+		equipped_item_pos=index
+		$item_stats/Control/equip.disabled = true
+		update_label(data)
+		$item_stats/Control/remove.show()
+		if data["type"]!="weapon":
+			$item_stats/Control/remove.disabled=false
 		else:
-			if!button_pressed:
-				$item_stats.hide()
-
-	elif Input.is_action_just_released("click"):
-		button_pressed=false
+			$item_stats/Control/remove.disabled=true
+		$item_stats/Control/enhance.disabled=false
 
 func _on_back_pressed() -> void:
 	g.save=true
 	get_tree().change_scene_to_file(g.MAIN)
 
-func update_inventory1():
-	if inv.get_child_count()>0:
-		for ch in inv.get_children():
-			ch.queue_free()
-
 func update_inventory():
+	for ch in inv.get_children():
+		ch.queue_free()
 	if g.bag.size()>0:
 		$inv/Label.hide()
 		var hcon 
@@ -132,21 +98,20 @@ func update_inventory():
 				hcon.size_flags_vertical=Control.SIZE_FILL
 				inv.add_child(hcon)
 			items.equipped=false
+			items.index=i
 			hcon.add_child(items)
 	else:
 		$inv/Label.show()
 
-func update_equipped1():
-	if equ.get_child_count()>0:
-		for ch in equ.get_children():
-			ch.queue_free()
-
 func update_equipped():
+	for ch in equ.get_children():
+		ch.queue_free()
 	if g.equipped.size()>0:
 		for i in range(g.equipped.size()):
 			var items = inv_item.instantiate()
 			items.details= g.equipped[i]
 			items.equipped=true
+			items.index=i
 			if g.equipped[i]["type"]=="weapon":
 				items.position = weapon_pos
 			elif g.equipped[i]["type"]=="helmet":
@@ -181,19 +146,11 @@ func _on_equip_pressed() -> void:
 			return
 	g.equipped.append(g.bag.pop_at(clicked_item_pos))
 	
-	update_inventory1()
-	update_equipped1()
 	update_inventory()
 	update_equipped()
 	$item_stats/Control/equip.disabled=true
 	$item_stats/Control/enhance.disabled=true
 	$item_stats/Control/remove.hide()
-
-func _on_equip_button_down() -> void:
-	button_pressed=true
-
-func _on_enhance_button_down() -> void:
-	button_pressed=true
 
 func _on_ok_pressed() -> void:
 	get_tree().paused=false
@@ -201,8 +158,6 @@ func _on_ok_pressed() -> void:
 	g.bag.append(g.equipped.pop_at(conf_clicked_item_pos))
 	g.equipped.append(g.bag.pop_at(clicked_item_pos))
 	
-	update_inventory1()
-	update_equipped1()
 	update_inventory()
 	update_equipped()
 	$item_stats/Panel.hide()
@@ -222,13 +177,9 @@ func _on_remove_pressed() -> void:
 	if equipped_item_pos<0:
 		return
 	g.bag.append(g.equipped.pop_at(equipped_item_pos))
-	update_inventory1()
-	update_equipped1()
+
 	update_inventory()
 	update_equipped()
 	$item_stats/Control/equip.disabled=true
 	$item_stats/Control/enhance.disabled=true
 	$item_stats/Control/remove.hide()
-
-func _on_remove_button_down() -> void:
-	button_pressed=true

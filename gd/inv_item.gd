@@ -1,12 +1,11 @@
 extends ColorRect
 
 #region New Code Region
-var clicked = false
-#var icon : Texture2D
 var details:Dictionary
 var level:int
 var show_level : bool
 var equipped = false
+var index : int
 #endregion
 
 func _ready() -> void:
@@ -33,8 +32,8 @@ func _ready() -> void:
 			$item.scale=Vector2.ONE*3
 			$Button.scale.y=$item.scale.y
 
-func _on_button_button_down() -> void:
-	clicked=true
-
-func _on_button_button_up() -> void:
-	clicked=false
+func _on_button_pressed() -> void:
+	if equipped:
+		get_parent().get_parent().get_parent().item_clicked(details,index,equipped)
+	else:
+		get_parent().get_parent().get_parent().get_parent().get_parent().item_clicked(details,index,equipped)

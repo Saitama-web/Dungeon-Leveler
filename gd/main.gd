@@ -97,8 +97,10 @@ func _on_inv_pressed() -> void:
 	get_tree().change_scene_to_file(g.INVENTORY)
 
 func _on_bat_pressed() -> void:
-	g.last_scene=g.FLOOR
-	get_tree().change_scene_to_file(g.FLOOR)
+	#g.last_scene=g.FLOOR
+	#get_tree().change_scene_to_file(g.FLOOR)
+	g.last_scene=g.REGION
+	get_tree().change_scene_to_file(g.REGION)
 
 func _on_gat_pressed() -> void:
 	g.last_scene=g.WISHTREE

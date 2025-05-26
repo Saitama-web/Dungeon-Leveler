@@ -87,10 +87,6 @@ func something():
 
 	queue_free()
 
-#func _on_body_entered(body: Node2D) -> void:
-	#if body.is_in_group("player"):
-		#pickup()
-
 func start_timer():
 	$pickup_timer.start(0.5)
 

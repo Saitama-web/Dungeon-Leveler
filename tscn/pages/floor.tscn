@@ -18,7 +18,7 @@ size = Vector2(495, 50)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wd3ws"]
 size = Vector2(495, 2.99988)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v5cjn"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iptcw"]
 texture = ExtResource("2_y3bdp")
 7:0/0 = 0
 7:0/0/modulate = Color(0.36, 0.36, 0.36, 1)
@@ -952,9 +952,9 @@ texture = ExtResource("2_y3bdp")
 7:33/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_ce06e"]
-sources/0 = SubResource("TileSetAtlasSource_v5cjn")
+sources/0 = SubResource("TileSetAtlasSource_iptcw")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_04ji4"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y3bdp"]
 texture = ExtResource("3_51qsg")
 1:0/0 = 0
 3:0/0 = 0
@@ -1478,9 +1478,9 @@ texture = ExtResource("3_51qsg")
 [sub_resource type="TileSet" id="TileSet_2jbdd"]
 physics_layer_0/collision_layer = 7
 physics_layer_0/collision_mask = 7
-sources/0 = SubResource("TileSetAtlasSource_04ji4")
+sources/0 = SubResource("TileSetAtlasSource_y3bdp")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_36s4f"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_51qsg"]
 texture = ExtResource("2_y3bdp")
 7:0/0 = 0
 8:0/0 = 0
@@ -1950,7 +1950,7 @@ texture = ExtResource("2_y3bdp")
 7:33/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_v5cjn"]
-sources/0 = SubResource("TileSetAtlasSource_36s4f")
+sources/0 = SubResource("TileSetAtlasSource_51qsg")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2jbdd"]
 texture = ExtResource("8_oudog")

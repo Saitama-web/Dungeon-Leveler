@@ -171,7 +171,6 @@ text = "UNEQUIP"
 
 [node name="Panel" type="Panel" parent="item_stats"]
 process_mode = 3
-visible = false
 layout_mode = 0
 offset_left = -16.0
 offset_top = 168.0

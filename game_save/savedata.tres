@@ -194,48 +194,6 @@ bag = [{
 "rarity": "3star",
 "type": "weapon"
 }, {
-"icon": "res://assets/icon/swords/Copper Battle Sword.png",
-"level": 1,
-"main_stat": "atk",
-"main_stat_value": 38,
-"rarity": "4star",
-"type": "weapon"
-}, {
-"icon": "res://assets/icon/swords/Blossom Katana.png",
-"level": 1,
-"main_stat": "atk",
-"main_stat_value": 32,
-"rarity": "3star",
-"type": "weapon"
-}, {
-"icon": "res://assets/icon/swords/Blossom Katana.png",
-"level": 1,
-"main_stat": "atk",
-"main_stat_value": 32,
-"rarity": "3star",
-"type": "weapon"
-}, {
-"icon": "res://assets/icon/swords/Blossom Katana.png",
-"level": 1,
-"main_stat": "atk",
-"main_stat_value": 32,
-"rarity": "3star",
-"type": "weapon"
-}, {
-"icon": "res://assets/icon/swords/Blossom Katana.png",
-"level": 1,
-"main_stat": "atk",
-"main_stat_value": 32,
-"rarity": "3star",
-"type": "weapon"
-}, {
-"icon": "res://assets/icon/swords/Blossom Katana.png",
-"level": 1,
-"main_stat": "atk",
-"main_stat_value": 32,
-"rarity": "3star",
-"type": "weapon"
-}, {
 "icon": "res://assets/icon/swords/Blossom Katana.png",
 "level": 1,
 "main_stat": "atk",
@@ -1004,15 +962,64 @@ bag = [{
 "main_stat": "atk",
 "main_stat_value": 38,
 "rarity": "4star",
+"type": "weapon"
+}, {
+"icon": "res://assets/icon/swords/Crimson Sword.png",
+"level": 1,
+"main_stat": "atk",
+"main_stat_value": 46,
+"rarity": "5star",
+"type": "weapon"
+}, {
+"icon": "res://assets/icon/swords/Copper Battle Sword.png",
+"level": 1,
+"main_stat": "atk",
+"main_stat_value": 38,
+"rarity": "4star",
+"type": "weapon"
+}, {
+"icon": "res://assets/icon/swords/Blossom Katana.png",
+"level": 1,
+"main_stat": "atk",
+"main_stat_value": 32,
+"rarity": "3star",
+"type": "weapon"
+}, {
+"icon": "res://assets/icon/swords/Blossom Katana.png",
+"level": 1,
+"main_stat": "atk",
+"main_stat_value": 32,
+"rarity": "3star",
+"type": "weapon"
+}, {
+"icon": "res://assets/icon/swords/Blossom Katana.png",
+"level": 1,
+"main_stat": "atk",
+"main_stat_value": 32,
+"rarity": "3star",
+"type": "weapon"
+}, {
+"icon": "res://assets/icon/boots/shield_03c.png",
+"level": 1,
+"main_stat": "crit_rate",
+"main_stat_value": 32,
+"rarity": "3star",
+"type": "boot"
+}, {
+"icon": "res://assets/icon/swords/Blossom Katana.png",
+"level": 1,
+"main_stat": "atk",
+"main_stat_value": 32,
+"rarity": "3star",
 "type": "weapon"
 }]
 equipped = [{
-"icon": "res://assets/icon/armour/armor_01d.png",
+"icon": "res://assets/icon/swords/Blossom Katana.png",
 "level": 1,
-"main_stat": "hp",
+"main_stat": "atk",
 "main_stat_value": 32,
 "rarity": "3star",
-"type": "armour"
+"type": "weapon"
 }, {
 "icon": "res://assets/icon/gloves/gloves_01c.png",
 "level": 1,
@@ -1020,6 +1027,13 @@ equipped = [{
 "main_stat_value": 32,
 "rarity": "3star",
 "type": "glove"
+}, {
+"icon": "res://assets/icon/armour/armor_01d.png",
+"level": 1,
+"main_stat": "hp",
+"main_stat_value": 32,
+"rarity": "3star",
+"type": "armour"
 }, {
 "icon": "res://assets/icon/pendant/ring_02d.png",
 "level": 1,
@@ -1027,20 +1041,6 @@ equipped = [{
 "main_stat_value": 32,
 "rarity": "3star",
 "type": "pendant"
-}, {
-"icon": "res://assets/icon/boots/shield_03c.png",
-"level": 1,
-"main_stat": "crit_rate",
-"main_stat_value": 32,
-"rarity": "3star",
-"type": "boot"
-}, {
-"icon": "res://assets/icon/swords/Crimson Sword.png",
-"level": 1,
-"main_stat": "atk",
-"main_stat_value": 46,
-"rarity": "5star",
-"type": "weapon"
 }]
 wish_count = 42
 total_gold = 125

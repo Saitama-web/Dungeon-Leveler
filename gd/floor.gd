@@ -224,7 +224,7 @@ func spawn_boss():
 		a.type = "super"
 		
 	a.position = Vector2i(2000,0)
-	await get_tree().create_timer(2).timeout
+	await get_tree().create_timer(1).timeout
 	$spawns.add_child(a)
 
 func update_floor():
