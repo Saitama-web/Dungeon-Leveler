@@ -48,14 +48,18 @@ animations = [{
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5vw27"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kek77"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7mycd"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_272bh"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kek77"]
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
 bg_color = Color(0, 0, 0, 0.584314)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
 
 [node name="main" type="Control"]
 layout_mode = 3
@@ -81,7 +85,7 @@ mouse_filter = 2
 color = Color(0.41, 0, 0, 1)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
-layout_mode = 2
+layout_mode = 0
 offset_left = 759.0
 offset_top = 227.0
 offset_right = 1064.0
@@ -90,24 +94,24 @@ theme_override_constants/separation = 20
 
 [node name="inv" type="Button" parent="VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/font_size = 42
 text = "inventory"
 
 [node name="bat" type="Button" parent="VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/font_size = 42
 text = "battle"
 
 [node name="gat" type="Button" parent="VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/font_size = 42
 text = "gacha"
@@ -244,7 +248,6 @@ icon_alignment = 1
 expand_icon = true
 
 [node name="settings_menu" type="Panel" parent="."]
-visible = false
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -281,6 +284,21 @@ grow_horizontal = 2
 theme_override_font_sizes/font_size = 32
 text = "Settings"
 
+[node name="settings" type="Button" parent="settings_menu/Panel"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -50.0
+offset_bottom = 46.0
+grow_horizontal = 0
+pivot_offset = Vector2(36, 36)
+theme_override_styles/focus = SubResource("StyleBoxEmpty_kek77")
+icon = ExtResource("7_272bh")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
 [node name="sound" type="Button" parent="settings_menu/Panel"]
 layout_mode = 0
 offset_left = 150.0
@@ -316,23 +334,25 @@ offset_right = 113.0
 offset_bottom = 208.0
 text = "sound :"
 
-[node name="settings" type="Button" parent="settings_menu/Panel"]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -50.0
-offset_bottom = 46.0
-grow_horizontal = 0
-pivot_offset = Vector2(36, 36)
-theme_override_styles/focus = SubResource("StyleBoxEmpty_kek77")
-icon = ExtResource("7_272bh")
-flat = true
-icon_alignment = 1
-expand_icon = true
+[node name="hud" type="Button" parent="settings_menu/Panel"]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 240.0
+offset_right = 242.0
+offset_bottom = 271.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_272bh")
+text = "on
+"
+
+[node name="hud2" type="Label" parent="settings_menu/Panel"]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 240.0
+offset_right = 111.0
+offset_bottom = 263.0
+text = "Hud:"
 
 [node name="exit_window" type="ColorRect" parent="."]
-visible = false
 z_index = 1
 layout_mode = 1
 anchors_preset = 15
@@ -340,7 +360,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.521141, 0.521141, 0.521141, 0.521569)
+color = Color(0.05629155, 0.05629161, 0.056291573, 0.52156866)
 
 [node name="exit_conf" type="Panel" parent="exit_window"]
 layout_mode = 0
@@ -391,9 +411,10 @@ text = "Exit"
 [connection signal="button_up" from="settings" to="." method="_on_settings_button_up"]
 [connection signal="button_down" from="quit" to="." method="_on_quit_button_down"]
 [connection signal="button_up" from="quit" to="." method="_on_quit_button_up"]
-[connection signal="pressed" from="settings_menu/Panel/sound" to="." method="_on_sound_pressed"]
-[connection signal="pressed" from="settings_menu/Panel/music" to="." method="_on_music_pressed"]
 [connection signal="button_down" from="settings_menu/Panel/settings" to="." method="_on_settings_button_down"]
 [connection signal="button_up" from="settings_menu/Panel/settings" to="." method="_on_settings_button_up"]
+[connection signal="pressed" from="settings_menu/Panel/sound" to="." method="_on_sound_pressed"]
+[connection signal="pressed" from="settings_menu/Panel/music" to="." method="_on_music_pressed"]
+[connection signal="pressed" from="settings_menu/Panel/hud" to="." method="_on_hud_pressed"]
 [connection signal="pressed" from="exit_window/exit_conf/cancel" to="." method="_on_cancel_pressed"]
 [connection signal="pressed" from="exit_window/exit_conf/exit" to="." method="_on_exit_pressed"]

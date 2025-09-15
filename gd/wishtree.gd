@@ -122,7 +122,6 @@ func create_items():
 		aquired["rarity"]=rand_rarity
 		aquired["icon"]=g.item_type["weapon"][rn].pick_random()
 		aquired["level"]=1
-		g.wish_count-=1
 		g.bag.append(aquired)
 		all.append(aquired)
 
@@ -133,7 +132,7 @@ func create_items():
 		img.custom_minimum_size= Vector2.ONE*96
 		img.pivot_offset=Vector2.ONE*img.custom_minimum_size/2
 		img.scale = Vector2.ZERO
-		var row:int = i / columns
+		var row:int = i / int(columns)
 		var col = i % columns
 
 		var pos_x = start_position.x + col * horizontal_spacing
@@ -162,6 +161,7 @@ func _on_pulls_pressed() -> void:
 		hide_pulls()
 		if g.bag.size()+10 <= g.inv_capacity:
 			if g.wish_count>=pulls:
+				print("g.wish_count : "+str(g.wish_count) +", pulls : "+ str(pulls))
 				g.wish_count-=10
 				can_pulls=false
 				can_pull =false

@@ -8,15 +8,19 @@
 
 config_version=5
 
+[accessibility]
+
+general/updates_per_second=30
+
 [application]
 
-config/name="sword_runner2"
+config/name="sword_runner3"
 config/description="clear 100 floors to reach the prisoned person.
 each 10 floor has a boss enemy
 100th floor has the final boss"
 config/version="0.1"
 run/main_scene="uid://b0umbsyf3ld1y"
-config/features=PackedStringArray("4.4", "Mobile")
+config/features=PackedStringArray("4.5", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]
@@ -25,6 +29,7 @@ g="*res://gd/global.gd"
 
 [display]
 
+window/size/initial_position=Vector2i(0, 100)
 window/stretch/mode="viewport"
 
 [editor_plugins]
@@ -40,7 +45,7 @@ click={
 }
 normal={
 "deadzone": 0.5,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":87,"key_label":0,"unicode":119,"location":0,"echo":false,"script":null)
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":86,"key_label":0,"unicode":118,"location":0,"echo":false,"script":null)
 ]
 }
 skill={

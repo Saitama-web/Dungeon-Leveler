@@ -1,7 +1,7 @@
 extends Control
 const items = preload("res://tscn/objects/upgrade_item.tscn")
-var enemy_bone_required :int=1
-var coins_required: int=100
+var enemy_bone_required :=0
+var coins_required:=0
 
 var upgrade_material = []
 var icons = [
@@ -101,20 +101,20 @@ func _on_upgrade_pressed() -> void:
 	#print("g.gold"+str(g.total_gold))
 	#print("bone"+str(enemy_bone_required))
 	#print("gold"+str(coins_required))
-	if g.bones>= enemy_bone_required and g.total_gold>= coins_required:
-		g.bones-= enemy_bone_required
-		g.total_gold -= coins_required
+	#if g.bones>= enemy_bone_required and g.total_gold>= coins_required:
+		#g.bones-= enemy_bone_required
+		#g.total_gold -= coins_required
 		g.player_level+=1
 		$level.text = "Level "+str(g.player_level)
 		update_label()
 		update_label2()
 		update_container()
-	else:
-		print("insufficient materials")
+	#else:
+		#print("insufficient materials")
 
 func base(level):
 	var data = []
-	var hp = level+50*level
+	var hp = level*10
 	var def = 0
 	var atk = level
 	#var hp = roundi(10 * level + pow(level, 2.074))

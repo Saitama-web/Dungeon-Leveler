@@ -61,7 +61,7 @@ text = "back"
 
 [node name="Button2" type="Button" parent="."]
 self_modulate = Color(1, 1, 1, 0)
-layout_mode = 2
+layout_mode = 0
 offset_left = 840.0
 offset_top = 24.0
 offset_right = 977.0

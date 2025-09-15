@@ -26,7 +26,7 @@ var hurt = false
 var hurt_duration = 0.5
 var speed = 50#100
 var atk_cd = 3#1.6
-var level : int
+var level : int = 1
 var can_attack = false
 var facing_right = false
 var can_move = false
@@ -34,6 +34,9 @@ var atk_in_cd = false
 var can_hurt = true
 var move_to_atk = true
 var once = true
+var patrol_range:int = 200
+var follow_range:int = 500
+var states = ["idle","patrol","sus","alert","follow","attack","sleep"]
 #endregion
 
 var drop_items_type = ["helmet","armour","boot","weapon","pendant","glove"]
@@ -91,6 +94,74 @@ func set_enemy_stats(enemy_level: int):
 	max_atk = 22*base_atk_calculate(enemy_level)
 	max_def = max_atk*2
 
+var resistance = 10.0
+func res_multi():
+	var res = resistance/100.0
+	var ret:float
+	if res<0:
+		ret = 1+(res/2.0)
+	elif res<0.75:
+		ret = 1-res
+	elif res>=0.75:
+		ret = 1.0/(4.0*res+1)
+	return ret
+
+func def_multi():
+	var ret: float
+	ret = (g.player_level+100)/float(g.player_level+200+level)
+	return ret
+
+func actual_dmg(raw_dmg):
+	var dmg = int(raw_dmg*def_multi()*res_multi())
+	return dmg
+
+func despawn():
+	drop_items()
+	get_parent().get_parent().enemy_killed +=1
+	get_parent().get_parent().total_enemy_killed +=1
+	g.bones+=1
+	await get_tree().process_frame
+	queue_free()
+
+func flip():
+	anim.flip_h =!anim.flip_h
+
+func drop_chances():
+	var drop_chance = [0,1,2]
+	if level>70:
+		return drop_chance.pick_random()
+	elif level>30:
+		return drop_chance[randi_range(0,1)]
+	else:
+		var rn = randi_range(0,100)
+		if rn<10:
+			return 1
+		else:
+			return 0
+
+func drop_items():
+	#for i in range(randi_range(0,5)):
+	for i in range(level):
+		var a = drop.instantiate()
+		a.position=position
+		a.type="coin"
+		a.enemy_level=level
+		get_parent().add_child(a)
+	for i in range(drop_chances()):
+		var a = drop.instantiate()
+		a.position = position
+		a.type = "item"
+		a.enemy_level=level
+		get_parent().add_child(a)
+
+func spawn_wish():
+		var a = drop.instantiate()
+		a.position=position
+		a.type="wish"
+		get_parent().add_child(a)
+
+
+
 func move():
 	if facing_right:
 		velocity.x = speed
@@ -108,8 +179,8 @@ func _ready() -> void:
 	bar.max_value = max_hp
 	bar.value = hp
 	bar.for_enemy = true
-	add_child(bar)
-	get_parent().add_child(audio) #bug
+	add_child.call_deferred(bar)
+	get_parent().add_child.call_deferred(audio) #bug
 	audio.process_mode=Node.PROCESS_MODE_ALWAYS
 	z_index=z_index_options.pick_random()
 	if g.sound_on:
@@ -174,27 +245,6 @@ func attack():
 		await get_tree().create_timer(0.2).timeout
 		g.player.hit(dmg,level)
 
-var resistance = 10.0
-func res_multi():
-	var res = resistance/100.0
-	var ret:float
-	if res<0:
-		ret = 1+(res/2.0)
-	elif res<0.75:
-		ret = 1-res
-	elif res>=0.75:
-		ret = 1.0/(4.0*res+1)
-	return ret
-
-func def_multi():
-	var ret: float
-	ret = (g.player_level+100)/float(g.player_level+200+level)
-	return ret
-
-func actual_dmg(raw_dmg):
-	var dmg = int(raw_dmg*def_multi()*res_multi())
-	return dmg
-
 func hit(raw_dmg):
 	var dmg = actual_dmg(raw_dmg)
 	#$hurt_timer.stop()
@@ -228,51 +278,6 @@ func hit(raw_dmg):
 			audio.stream = sound[randi_range(0,1)]
 			audio.volume_db = -1
 			audio.play()
-
-func despawn():
-	drop_items()
-	get_parent().get_parent().enemy_killed +=1
-	get_parent().get_parent().total_enemy_killed +=1
-	g.bones+=1
-	await get_tree().process_frame
-	queue_free()
-
-func flip():
-	anim.flip_h =!anim.flip_h
-
-func drop_chances():
-	var drop_chance = [0,1,2]
-	if level>70:
-		return drop_chance.pick_random()
-	elif level>30:
-		return drop_chance[randi_range(0,1)]
-	else:
-		var rn = randi_range(0,100)
-		if rn<10:
-			return 1
-		else:
-			return 0
-
-func drop_items():
-	#for i in range(randi_range(0,5)):
-	for i in range(level):
-		var a = drop.instantiate()
-		a.position=position
-		a.type="coin"
-		a.enemy_level=level
-		get_parent().add_child(a)
-	for i in range(drop_chances()):
-		var a = drop.instantiate()
-		a.position = position
-		a.type = "item"
-		a.enemy_level=level
-		get_parent().add_child(a)
-
-func spawn_wish():
-		var a = drop.instantiate()
-		a.position=position
-		a.type="wish"
-		get_parent().add_child(a)
 
 func _on_hurt_timer_timeout() -> void:
 	hurt = false

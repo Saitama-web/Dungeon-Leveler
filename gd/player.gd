@@ -10,21 +10,23 @@ var sound=[
 	preload("res://assets/sounds/sword-sound.mp3"),
 	preload("res://assets/sounds/sword-sound_.mp3"),
 	preload("res://assets/sounds/sword-stab.mp3"),
-	preload("res://assets/sounds/blank.mp3")
+	preload("res://assets/sounds/blank.mp3"),
+	preload("res://sounds/MonsterHit_Punch.ogg")
+	
 ]
 var enemies =[]
-var normal_dmg = 1
-var total_dmg:int
-var skill_dmg :int
-var burst_dmg :int
+var normal_dmg : =0.0
+var total_dmg:=0.0
+var skill_dmg :=0.0
+var burst_dmg :=0.0
 var won=false
 var lost= false
 var total_def:int
-var skill_cd = 5.0
-var burst_cd = 10.0
-var max_hp : int
-var hp : int
-var def:int
+var skill_cd = 1.0
+var burst_cd = 0.5
+var max_hp : =0
+var hp : =0
+#var def:=0.0
 var attacking = false
 var constant = 0.2
 var can_skill = true
@@ -38,30 +40,30 @@ var can_dash = true
 var chest = null
 var push = false
 var crit_rate = 0.0
-var crit_dmg = 50
+var crit_dmg = 50.0
 var critical_hit = false
-var ready_=false
+#var ready_=false
 var impact_pause = 0.2+0.15
 var can_stop = true
 var down = false
-var resistance = 0
+var resistance = 0.0
 var na_multi = 44.0
-
-var base_hp = 0
-var base_atk = 0
-var base_def = 0
-
+#var base_hp = 0
+#var base_atk = 0
+#var base_def = 0
 #endregion
 
 func _ready() -> void:
-	max_hp = g.base_hp+g.added_hp
+	max_hp = roundi(g.base_hp+g.added_hp)
 	hp=max_hp
-	def=g.base_def+g.added_def
-	total_def=def
+	total_def=roundi(g.base_def+g.added_def)
 	normal_dmg=g.base_atk+g.added_atk
+	#print(g.base_atk)
+	#print(g.added_atk)
 	total_dmg=normal_dmg
-	skill_dmg=normal_dmg*2
-	burst_dmg=normal_dmg*5
+	skill_dmg=normal_dmg*2.0
+	burst_dmg=normal_dmg*5.0
+	
 	add_to_group("player")
 	if bar.has_theme_stylebox_override("fill"):
 		bar.remove_theme_stylebox_override("fill")
@@ -98,45 +100,121 @@ func _ready() -> void:
 	$CanvasLayer/buttons/skill_node/skill/TextureProgressBar.value = 0
 	$CanvasLayer/buttons/burst_node/burst/TextureProgressBar.value = 0
 	$CanvasLayer/buttons/dash_node/dash/TextureProgressBar.value = 0
+	toggle_hud(g.hud)
 
 func _on_unpauser_timeout() -> void:
 	get_tree().paused=false
 	can_stop=true
 	critical_hit=false
 
+var repeats = 2
+var burst_repeats = 5
+var loop = 5
+func skill_display():
+	if g.sound_on:
+		$AudioStreamPlayer2D.volume_db = -1
+	repeats = 2
+	repeat()
+	$Node2D/skill.rotate(-PI/4)
+
+func skill_visual(jnlk):
+	if int(jnlk*10.0)%10==0:
+		if int(jnlk*10)%20!=0:
+			$Node2D/skill.rotate(PI/4)
+		$Node2D/skill.play("slash1")
+	if !enemies.is_empty():
+		$AudioStreamPlayer2D.stream=sound[4]
+		if randi_range(0,100)<crit_rate:
+			dmg = dmg*int(crit_dmg/50.0)
+			critical_hit=true
+		for enemy in enemies:
+			enemy.hit(dmg)
+	else:
+		$AudioStreamPlayer2D.stream=sound[3]
+	if g.sound_on:
+		$AudioStreamPlayer2D.play()
+
+func repeat():
+	if repeats>0:
+		skill_visual(repeats)
+	else:
+		attacking=false
+		$timer/repeat_timer.stop()
+	repeats-=0.5
+	$timer/repeat_timer.start(0.1)
+
+func repeat2():
+	if enemy1:
+		$AudioStreamPlayer2D.stream=sound[4]
+		if randi_range(0,100)<crit_rate:
+			dmg = dmg*int(crit_dmg/50.0)
+			critical_hit=true
+		enemy1.hit(2)
+		loop-=1
+		if loop>0:
+			$timer/repeat_timer2.start(0.1)
+		else:
+			$projectile/CollisionShape2D.disabled=true
+			$timer/repeat_timer2.stop()
+	else:
+		if !$timer/repeat_timer2.is_stopped():
+			$timer/repeat_timer2.stop()
+		$AudioStreamPlayer2D.stream=sound[3]
+	if g.sound_on:
+		$AudioStreamPlayer2D.play()
+
+var dmg = 0
+
+func reset_pos():
+	$projectile.position.x = 100
+	$Node2D/skill.position.x = 100
+
+func burst_visual():
+	loop = burst_repeats
+	repeat2()
+
 func attack():
-	var dmg = 0
 	if Input.is_action_just_pressed("normal"):
 		animate_tbutton_press($CanvasLayer/buttons/attack_node)
 		if !attacking:
+			#$AudioStreamPlayer2D.volume_db = -1
 			critical_hit=false
 			if facing_right:
 				velocity.x = 200
 			else:
 				velocity.x = -200
 			var tween = get_tree().create_tween()
-			tween.tween_property(self,"velocity:x",0,0.2)
-			anim.play(na.pick_random())
-			dmg = int((total_dmg * na_multi)/100.0)
-			#dmg = total_dmg
+			tween.tween_property(self,"velocity:x",0,0.1)
 			attacking=true
-			$attack_duration.start(0.4)
+			$attack_duration.start(0.5)
+			anim.play(na[0])
+			if total_dmg<10:
+				var cr = int(int(abs(total_dmg)*100)%100)
+				if randi_range(0,100)<cr:
+					dmg = ceili(total_dmg)
+				else:
+					dmg = floori(total_dmg)
+			else:
+				dmg = roundi(total_dmg)
+			#dmg = int(total_dmg) #44%
+			#dmg = total_dmg
 			if !enemies.is_empty():
 				if randi_range(0,100)<crit_rate:
+					print("crit")
 					dmg = dmg*int(crit_dmg/50.0)
 					critical_hit=true
-				await get_tree().create_timer(0.1).timeout 
-				$Node2D/flash.play("flash")
+				else:
+					critical_hit=false
+				$AudioStreamPlayer2D.stream=sound[4]
 				for enemy in enemies:
 					enemy.hit(dmg)
 			elif chest:
 				await get_tree().create_timer(0.1).timeout
 				chest.open()
 			else:
-				if g.sound_on:
-					$AudioStreamPlayer2D.stream=sound[3]
-					$AudioStreamPlayer2D.volume_db = -1
-					$AudioStreamPlayer2D.play()
+				$AudioStreamPlayer2D.stream=sound[3]
+			if g.sound_on:
+				$AudioStreamPlayer2D.play()
 	elif Input.is_action_just_pressed("skill"):
 		animate_tbutton_press($CanvasLayer/buttons/skill_node)
 		if can_skill:
@@ -145,96 +223,87 @@ func attack():
 			$CanvasLayer/buttons/skill_node/skill/TextureProgressBar.value=skill_cd
 			$skill_timer.start(skill_cd)
 			can_skill=false
-			anim.play("atk3")
-			dmg = skill_dmg
 			attacking=true
-			$attack_duration.start(0.75)
-			if !enemies.is_empty():
-				if randi_range(0,100)<crit_rate:
-					dmg = dmg*int(crit_dmg/50.0)
-					critical_hit=true
-				await get_tree().create_timer(0.1).timeout
-				$Node2D/flash.play("flash")
-				for enemy in enemies:
-					enemy.hit(dmg)
-			else:
-				if g.sound_on:
-					$AudioStreamPlayer2D.stream=sound[3]
-					$AudioStreamPlayer2D.volume_db = -1
-					$AudioStreamPlayer2D.play()
+			anim.play("atk1")
+			dmg = 1#roundi(skill_dmg)
+			skill_display()
+			$attack_duration.start(0.5)
 	elif Input.is_action_just_pressed("burst"):
 		animate_tbutton_press($CanvasLayer/buttons/burst_node)
 		if can_burst:
+			$projectile/CollisionShape2D.disabled=false
 			critical_hit=false
 			$CanvasLayer/buttons/burst_node/burst_time.show()
 			$CanvasLayer/buttons/burst_node/burst/TextureProgressBar.value=burst_cd
 			$burst_timer.start(burst_cd)
 			can_burst=false
 			anim.play("atk4")
-			dmg = burst_dmg
+			$Node2D/skill.play("slash3")
+			
+			var tween = get_tree().create_tween()
+			tween.tween_property($Node2D/skill,"rotation",1000,1.5).from(0)
+			tween.parallel().tween_property($Node2D/skill,"position:x",500,1.5).from(100)
+			tween.parallel().tween_property($projectile,"position:x",500,1.5).from(100)
+			tween.tween_callback(reset_pos)
 			attacking=true
 			$attack_duration.start(0.4)
-			if !enemies.is_empty():
-				if randi_range(0,100)<crit_rate:
-					dmg = dmg*int(crit_dmg/50.0)
-					critical_hit=true
-				await get_tree().create_timer(0.1).timeout
-				$Node2D/flash.play("flash")
-				for enemy in enemies:
-					enemy.hit(dmg)
-			else:
-				if g.sound_on:
-					$AudioStreamPlayer2D.stream=sound[3]
-					$AudioStreamPlayer2D.volume_db = -1
-					$AudioStreamPlayer2D.play()
 
 func movement():
-	if (Input.is_action_just_pressed("dash")) and !dashing and can_dash:
-		animate_tbutton_press($CanvasLayer/buttons/dash_node)
-		$CanvasLayer/buttons/dash_node/dash/TextureProgressBar.value=dash_cd
-		$CanvasLayer/buttons/dash_node/dash_time.show()
-		dashing = true
-		can_dash=false
-		$dash_cd.start(dash_cd)
-		if facing_right:
-			velocity.x = 800
-		else:
-			velocity.x = -800
-		var tween = get_tree().create_tween()
-		tween.tween_property(self,"velocity:x",0,0.5).set_ease(Tween.EASE_IN_OUT)
-		tween.tween_callback(end_dashing)
-	elif Input.is_action_pressed("left") and !dashing:
+	if Input.is_action_pressed("left") and !freeze:
 		if facing_right:
 			flip()
 			facing_right = false
 		velocity.x = -speed
 		moving = true
 		anim.play("walk")
-	elif Input.is_action_pressed("right") and !dashing:
+	elif Input.is_action_pressed("right") and !freeze:
 		if !facing_right:
 			flip()
 			facing_right=true
 		velocity.x = speed
 		moving = true
 		anim.play("walk")
-	elif !dashing:
-		velocity.x=0
+	elif (Input.is_action_just_released("left") or Input.is_action_just_released("right")) and !freeze:
 		moving = false
+		anim.play("idle")
+		velocity.x = 0
+	elif !attacking or !hurt:
+		anim.play("idle")
+
+#func movement():
+	#if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		#velocity.y = -800.0
+	#
+	#var direction := Input.get_axis("left", "right")
+	#dir = direction
+	#if direction:
+		#anim.play("walk")
+		#velocity.x = direction * speed
+		#if direction>0:
+			#moving=2
+			#if anim.flip_h:
+				#anim.flip_h=false
+				#$Node2D/Area2D.rotate(PI)
+				#$Node2D/attack_area.rotate(PI)
+				#$Node2D/skill.position.x = 10
+				#$Node2D/skill2.position.x = 20
+		#else:
+			#moving=1
+			#if !anim.flip_h:
+				#anim.flip_h=true
+				#$Node2D/Area2D.rotate(PI)
+				#$Node2D/attack_area.rotate(PI)
+				#$Node2D/skill.position.x = -20
+				#$Node2D/skill2.position.x = -10
+	#elif !hurt:
+		#anim.play("idle")
+		#if moving!=0:
+			#moving=0
+			#velocity.x = 0
+	#move_and_slide()
 
 func end_dashing():
 	dashing=false
-
-func init_push():
-	push = true
-	velocity.x = 1000
-	ready_=false
-	if !facing_right:
-		flip()
-		facing_right = true
-
-func set_push():
-	push = false
-	ready_=true
 
 func update_icon():
 	if !can_skill:
@@ -250,22 +319,27 @@ func update_icon():
 func _physics_process(delta: float) -> void:
 	if !is_on_floor():
 		velocity.y += get_gravity().y *5 * delta
-	if push:
-		var tween = get_tree().create_tween()
-		tween.tween_property(self,"velocity:x",0,0.5).set_ease(Tween.EASE_IN)
-		tween.tween_callback(set_push)
 	else:
-		attack()
+		if !freeze:
+			attack()
 		if !attacking:
 			movement()
 	move_and_slide()
 	update_icon()
-	if !attacking and !moving:
+	if !attacking and !moving and !hurt:
 		anim.play("idle")
 
 func defence_dmg_filter(raw_dmg,enemy_level):
-	var dmg = int(raw_dmg*def_multi(enemy_level)*res_multi())
-	return dmg
+	var dmgs = int(raw_dmg*def_multi(enemy_level)*res_multi())
+	return dmgs
+
+func push_back(force):
+	var tween = get_tree().create_tween()
+	if force ==1:
+		tween.tween_property(self,"velocity",Vector2(-500,0),0.1)
+	else:
+		tween.tween_property(self,"velocity",Vector2(-500,0),0.15)
+	tween.tween_property(self,"velocity",Vector2(0,0),0.2)
 
 func res_multi():
 	var res = resistance/100.0
@@ -282,12 +356,32 @@ func def_multi(enemy_level):
 	var ret: float
 	ret = (enemy_level+100)/float(enemy_level+200+g.player_level)
 	return ret
+var hurt :=false
+var freeze = false
 
-func hit(raw_dmg,enemy_level):
-	var dmg = defence_dmg_filter(raw_dmg,enemy_level)
-	if dmg<=0:
+func toggle_hud(on:bool):
+	if on:
+		$CanvasLayer/buttons.visible = true
+	else:
+		$CanvasLayer/buttons.visible = false
+
+func hit(raw_dmg,force):
+	var dmgs = raw_dmg
+	anim.play("hurt")
+	hurt=true
+	freeze = true
+	$timer/hurt_duration.start(0.20)
+	$timer/freeze_timer.start(0.50)
+	var tween = get_tree().create_tween()
+	tween.tween_property($AnimatedSprite2D,"material:shader_parameter/flash_strength",1.0,0.05).set_delay(0.25)
+	tween.tween_property($AnimatedSprite2D,"material:shader_parameter/flash_strength",0.0,0.05).set_delay(0.05)
+	tween.tween_property($AnimatedSprite2D,"material:shader_parameter/flash_strength",1.0,0.05).set_delay(0.15)
+	tween.tween_property($AnimatedSprite2D,"material:shader_parameter/flash_strength",0.0,0.05).set_delay(0.05)
+	if force>0:
+		push_back(force)
+	if dmgs<=0:
 		return
-	hp-=dmg
+	hp-=dmgs
 	if hp<=0:
 		if g.sound_on:
 			$AudioStreamPlayer2D.stream=sound[2]
@@ -302,9 +396,9 @@ func hit(raw_dmg,enemy_level):
 			$AudioStreamPlayer2D.play()
 	
 	var dmg_indicator = dmg_num.instantiate()
-	dmg_indicator.text=str(dmg)
+	dmg_indicator.text=str(dmgs)
 	bar_pos.add_child(dmg_indicator)
-	bar.value-=dmg
+	bar.value-=dmgs
 	$CanvasLayer/Control/hp.text = str(hp)+"/"+str(max_hp)
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
@@ -332,7 +426,7 @@ func handle_lost():
 	get_tree().paused=true
 
 func reset_hp():
-	hp = g.base_hp+g.added_hp
+	hp = roundi(g.base_hp+g.added_hp)
 	bar.value=bar.max_value
 
 func _on_attack_duration_timeout() -> void:
@@ -345,11 +439,13 @@ func flip():
 
 func _on_skill_timer_timeout() -> void:
 	can_skill = true
+	attacking= false
 	$CanvasLayer/buttons/skill_node/skill_time.hide()
 	$CanvasLayer/buttons/skill_node/skill/TextureProgressBar.value = 0
 
 func _on_burst_timer_timeout() -> void:
 	can_burst = true
+	attacking=false
 	$CanvasLayer/buttons/burst_node/burst_time.hide()
 	$CanvasLayer/buttons/burst_node/burst/TextureProgressBar.value = 0
 
@@ -389,3 +485,25 @@ func _on_left_pressed() -> void:
 
 func _on_left_released() -> void:
 	animate_button_rel($CanvasLayer/buttons/left_node)
+
+@warning_ignore("unused_parameter")
+func camera_shake(num:int):
+	pass
+
+func _on_hurt_duration_timeout() -> void:
+	hurt = false
+
+func _on_freeze_timer_timeout() -> void:
+	freeze=false
+
+func _on_repeat_timer_timeout() -> void:
+	repeat()
+
+var enemy1 = null
+func _on_projectile_body_entered(body: Node2D) -> void:
+	if body.is_in_group("enemy"):
+		enemy1 = body
+		burst_visual()
+
+func _on_repeat_timer_2_timeout() -> void:
+	repeat2()

@@ -19,25 +19,28 @@ func level_multi_calculate(level:int):
 		if i==(level-1):
 			return digit
 
-func update_player_base(level: int):
-	g.base_atk=level_multi_calculate(level)* 17.8
-	g.base_def=0
+func update_player_base():
+	g.base_atk=g.player_level
+	#g.base_def=0
 	#g.base_hp=level+50*level
-	g.base_hp = level_multi_calculate(level) * 911
+	g.base_hp = g.player_level*10
 
 func update_global():
 	if !g.player_level:
 		g.player_level=1
-	update_player_base(g.player_level)
-	g.added_atk=0
-	g.added_def=0
-	g.added_hp=0
+	update_player_base()
+	#g.added_atk=0
+	#g.added_def=0
+	#g.added_hp=0
+	var temp_atk := 0.0
+	var temp_hp := 0.0
 	for i in range(g.equipped.size()):
 		var equ = g.equipped[i]
 		if equ["main_stat"]=="atk":
-			g.added_atk+=equ["main_stat_value"]
+			temp_atk+=equ["main_stat_value"]
 		elif equ["main_stat"]=="hp":
-			g.added_hp+=equ["main_stat_value"]
+			temp_hp+=equ["main_stat_value"]
+			
 		#if g.equipped[i][1]==g.item[0]:
 			#if g.equipped[i][0]==g.rarity[0]:
 				#g.added_atk+=5
@@ -59,6 +62,9 @@ func update_global():
 				#g.added_hp+=5
 			#if g.equipped[i][0]==g.rarity[2]:
 				#g.added_hp+=2
+
+	g.added_atk = g.base_atk*temp_atk/100.0
+	g.added_hp  = g.base_hp*temp_hp/100.0
 
 func _ready() -> void:
 	$exit_window.hide()
@@ -123,11 +129,11 @@ func save_hint(word):
 	tween.tween_property($save_hint,"modulate:a",1,0.2).set_delay(0.2)
 	tween.tween_property($save_hint,"modulate:a",0,0.5).set_delay(0.5)
 
-func equip_weapon():
+func equip_base_weapon():
 	var aquired: Dictionary={}
 	aquired["type"]="weapon"
 	aquired["main_stat"]="atk"
-	aquired["main_stat_value"]=23
+	aquired["main_stat_value"]=50
 	aquired["rarity"]=g.rarity[4]
 	aquired["icon"]=g.item_type["weapon"][4][0]
 	aquired["level"]=1
@@ -149,11 +155,14 @@ func load_data():
 		if save_data:
 			save_data.to_g()
 			save_hint("loaded")
+			if save_data.bag.size()<=0 and save_data.equipped.size()<=0:
+				equip_base_weapon()
 		else:
 			save_hint("error loading")
+			equip_base_weapon()
 	else:
 		save_hint("file not found")
-		equip_weapon()
+		equip_base_weapon()
 
 func _on_cancel_pressed() -> void:
 	$exit_window.hide()
@@ -209,3 +218,10 @@ func _on_quit_button_down() -> void:
 func _on_quit_button_up() -> void:
 	animate_button_released($quit)
 	try_exit()
+
+func _on_hud_pressed() -> void:
+	g.hud = !g.hud
+	if g.hud :
+		$settings_menu/Panel/hud.text = "on"
+	else:
+		$settings_menu/Panel/hud.text = "off"

@@ -4,10 +4,10 @@ var duration = 0.4
 var pause_at_end = false
 
 func _ready() -> void:
-	#modulate.a = 0
-	var tween = get_tree().create_tween()
-	tween.tween_property(self,"position:y",-60,duration).as_relative()#-20
-	#tween.tween_property(self,"modulate:a",1,duration/2)
+	var tween = get_tree().create_tween().parallel()
+	tween.tween_property(self,"scale",Vector2(1,1),0.15).from(Vector2(2,2))
+	tween.tween_property(self,"global_position:y",-60,duration).as_relative().set_delay(0.1)#-20
+	#tween.tween_property(self,"modulate:a",0,duration/4)
 	tween.finished.connect(Callable(self,"remove"))
 
 func remove():

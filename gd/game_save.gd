@@ -11,6 +11,7 @@ extends Resource
 @export var sound_on : bool
 @export var music_on : bool
 @export var bones : int
+@export var hud : bool
 #@export var enemies_killed : int
 #@export var total_enemies_killed : int
 
@@ -25,6 +26,7 @@ func from_g():
 	sound_on = g.sound_on
 	music_on = g.music_on
 	bones = g.bones
+	hud = g.hud
 	#enemies_killed = g.enemies_killed
 	#total_enemies_killed = g.total_enemies_killed
 
@@ -39,5 +41,6 @@ func to_g():
 	g.sound_on  = self.sound_on
 	g.music_on  = self.music_on
 	g.bones = self.bones
+	g.hud = self.hud
 	#g.enemies_killed = self.enemies_killed
 	#g.total_enemies_killed = self.total_enemies_killed

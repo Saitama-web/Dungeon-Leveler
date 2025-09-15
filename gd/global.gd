@@ -16,6 +16,7 @@ var can_skill=true
 var can_burst=true
 var gem = 3
 var bones = 0
+var hud = false
 
 #
 #const s2 = preload("res://assets/ingame_items/equipable_icons/swords/sword_03a.png")
@@ -83,12 +84,12 @@ var item_type={
 
 
 
-var base_hp=0
-var base_atk=0
-var base_def=0
-var added_hp=0
-var added_atk=0
-var added_def=0
+var base_hp:=0.0
+var base_atk:=0.0
+var base_def:=0.0
+var added_hp:=0.0
+var added_atk:=0.0
+var added_def:=0.0
 var current_floor = 0
 var player = null
 var player_level=1

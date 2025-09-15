@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cbegd5kdixffc" path="res://assets/player_sprites/Walking_KG_2.png" id="7_ar8e5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xmspm"]
-size = Vector2(54, 80)
+size = Vector2(58, 58)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
 atlas = ExtResource("2_hb8ge")
@@ -351,9 +351,7 @@ texture_filter = 1
 position = Vector2(5, -8)
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_wujgv")
-animation = &"walk"
-frame = 6
-frame_progress = 0.409522
+animation = &"idle"
 
 [node name="hurt_timer" type="Timer" parent="."]
 one_shot = true

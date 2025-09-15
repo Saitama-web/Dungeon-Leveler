@@ -1,19 +1,34 @@
-[gd_scene load_steps=3 format=3 uid="uid://bd6w8rsa2iwym"]
+[gd_scene load_steps=5 format=3 uid="uid://bd6w8rsa2iwym"]
 
 [ext_resource type="Script" uid="uid://bw0dssi7hv0l4" path="res://gd/inventory.gd" id="1_r3lym"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pohso"]
-bg_color = Color(0.133196, 0.133196, 0.133196, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gmc76"]
+bg_color = Color(0, 0, 0, 0.39215687)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5x2ti"]
+bg_color = Color(0, 0, 0, 0.43529412)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0c8dt"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8, 0.8, 0.8, 0)
 
 [node name="inventory" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = -16.0
-offset_right = 16.0
-offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_r3lym")
@@ -28,15 +43,80 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.41, 0, 0, 1)
 
-[node name="inv" type="Panel" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 1
-offset_left = 16.0
-offset_top = 80.0
-offset_right = 416.0
-offset_bottom = 632.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="HBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="HBoxContainer/Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 39.0
+offset_right = -5.0
+offset_bottom = -39.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gmc76")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(450, 570)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5x2ti")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/PanelContainer"]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+
+[node name="inventory_button" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer/inventory_button"]
+custom_minimum_size = Vector2(19, 0)
+layout_mode = 2
+
+[node name="weapons" type="Button" parent="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer/inventory_button"]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "W"
+
+[node name="artifacts" type="Button" parent="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer/inventory_button"]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "A
+"
+
+[node name="inv" type="Panel" parent="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(400, 490)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_0c8dt")
 metadata/_edit_group_ = true
 
-[node name="Container" type="ScrollContainer" parent="inv"]
+[node name="Container" type="ScrollContainer" parent="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer/inv"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -47,10 +127,11 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="inv/Container"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer/inv/Container"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="inv"]
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer/inv"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -69,143 +150,47 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="equ" type="Panel" parent="."]
-layout_mode = 1
-offset_left = 703.0
-offset_top = 80.0
-offset_right = 1120.0
-offset_bottom = 624.0
-mouse_filter = 2
+[node name="Control2" type="Control" parent="HBoxContainer"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
 
-[node name="Label" type="Label" parent="equ"]
-visible = false
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/Control2"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 15.0
-offset_top = 20.0
-offset_right = -16.0
-offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 24
-text = "Nothing equipped
 
-drag items from inventory to equip"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 3
+[node name="Control" type="Control" parent="HBoxContainer/Control2/HBoxContainer"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
 
-[node name="helmet" type="Marker2D" parent="equ"]
-position = Vector2(211, 70)
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Control2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="armour" type="Marker2D" parent="equ"]
-position = Vector2(87, 429)
+[node name="Control" type="Control" parent="HBoxContainer/Control2/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
 
-[node name="weapon" type="Marker2D" parent="equ"]
-position = Vector2(211, 336)
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer/Control2/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 500)
+layout_mode = 2
 
-[node name="pendant" type="Marker2D" parent="equ"]
-position = Vector2(87, 236)
+[node name="Control2" type="Control" parent="HBoxContainer/Control2/HBoxContainer/VBoxContainer"]
+layout_mode = 2
 
-[node name="boot" type="Marker2D" parent="equ"]
-position = Vector2(326, 429)
+[node name="Control2" type="Control" parent="HBoxContainer/Control2/HBoxContainer"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
 
-[node name="glove" type="Marker2D" parent="equ"]
-position = Vector2(326, 236)
-
-[node name="container" type="Node2D" parent="equ"]
-
-[node name="item_stats" type="Panel" parent="."]
-layout_mode = 0
-offset_left = 424.0
-offset_top = 80.0
-offset_right = 682.0
-offset_bottom = 260.0
-
-[node name="Label" type="Label" parent="item_stats"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 17.0
-offset_right = -5.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(97, 90)
-theme_override_font_sizes/font_size = 26
-vertical_alignment = 1
-
-[node name="Control" type="Control" parent="item_stats"]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="equip" type="Button" parent="item_stats/Control"]
-layout_mode = 0
-offset_left = 4.0
-offset_top = 196.0
-offset_right = 152.0
-offset_bottom = 244.0
-theme_override_font_sizes/font_size = 22
-text = "EQUIP"
-
-[node name="enhance" type="Button" parent="item_stats/Control"]
-layout_mode = 0
-offset_left = 4.0
-offset_top = 320.0
-offset_right = 148.0
-offset_bottom = 371.0
-theme_override_font_sizes/font_size = 22
-text = "ENHANCE"
-
-[node name="remove" type="Button" parent="item_stats/Control"]
-layout_mode = 0
-offset_left = 4.0
-offset_top = 259.0
-offset_right = 151.0
-offset_bottom = 307.0
-theme_override_font_sizes/font_size = 22
-text = "UNEQUIP"
-
-[node name="Panel" type="Panel" parent="item_stats"]
-process_mode = 3
-layout_mode = 0
-offset_left = -16.0
-offset_top = 168.0
-offset_right = 352.0
-offset_bottom = 416.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_pohso")
-
-[node name="Label" type="Label" parent="item_stats/Panel"]
-layout_mode = 0
-offset_left = 16.0
-offset_right = 352.0
-offset_bottom = 152.0
-theme_override_font_sizes/font_size = 26
-text = "Swap selected item
- with equipped item?"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ok" type="Button" parent="item_stats/Panel"]
-layout_mode = 0
-offset_left = 64.0
-offset_top = 168.0
-offset_right = 103.0
-offset_bottom = 207.0
-theme_override_font_sizes/font_size = 22
-text = "OK"
-
-[node name="cancel" type="Button" parent="item_stats/Panel"]
-layout_mode = 0
-offset_left = 224.0
-offset_top = 168.0
-offset_right = 302.0
-offset_bottom = 207.0
-theme_override_font_sizes/font_size = 22
-text = "Cancel"
+[node name="equ" type="GridContainer" parent="HBoxContainer"]
+custom_minimum_size = Vector2(96, 414)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_constants/v_separation = 10
 
 [node name="back" type="Button" parent="."]
 layout_mode = 0
@@ -216,41 +201,6 @@ offset_bottom = 69.0
 theme_override_font_sizes/font_size = 32
 text = "back"
 
-[node name="tem" type="Control" parent="."]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="inventory_button" type="Control" parent="."]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="weapons" type="Button" parent="inventory_button"]
-layout_mode = 0
-offset_left = 17.0
-offset_top = 41.0
-offset_right = 100.0
-offset_bottom = 75.0
-scale = Vector2(1.2, 1.2)
-pivot_offset = Vector2(0, 34)
-text = "weapons"
-
-[node name="artifacts" type="Button" parent="inventory_button"]
-visible = false
-layout_mode = 0
-offset_left = 122.0
-offset_top = 41.0
-offset_right = 205.0
-offset_bottom = 75.0
-pivot_offset = Vector2(0, 34)
-text = "artifacts"
-
-[connection signal="button_down" from="item_stats/Control/equip" to="." method="_on_equip_button_down"]
-[connection signal="pressed" from="item_stats/Control/equip" to="." method="_on_equip_pressed"]
-[connection signal="button_down" from="item_stats/Control/enhance" to="." method="_on_enhance_button_down"]
-[connection signal="button_down" from="item_stats/Control/remove" to="." method="_on_remove_button_down"]
-[connection signal="pressed" from="item_stats/Control/remove" to="." method="_on_remove_pressed"]
-[connection signal="pressed" from="item_stats/Panel/ok" to="." method="_on_ok_pressed"]
-[connection signal="pressed" from="item_stats/Panel/cancel" to="." method="_on_cancel_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer/inventory_button/weapons" to="." method="_on_weapons_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/PanelContainer/VBoxContainer/inventory_button/artifacts" to="." method="_on_artifacts_pressed"]
 [connection signal="pressed" from="back" to="." method="_on_back_pressed"]

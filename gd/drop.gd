@@ -10,17 +10,13 @@ var sound=[
 	preload("res://assets/sounds/treasurefound.mp3")
 	]
 var type = "coin"
-var drop_items_type = ["helmet","armour","boot","weapon","pendant","glove"]
-var drop_items_rarity = [2,3,4] #luck depends on enemy level
-var enemy_level:int
+var drop_items_type = ["helmet","armour","boot","pendant","glove"]
+#var drop_items_rarity = [2,3,4] #luck depends on enemy level
+
+var enemy_level:int = 95
 
 func get_main_stat_value(rn):
-	if rn == 0:
-		return 32
-	elif rn == 1:
-		return 28
-	else:
-		return 23
+	return (5-rn)*10
 
 func create_item(it,ir):
 	var aquired: Dictionary={}
@@ -42,22 +38,28 @@ func _ready() -> void:
 	if type=="coin":
 		$Sprite2d.texture=load("res://assets/ingame_items/icons/coin_01d.png")
 		audio.stream=sound[1]
-	elif type=="wish":
-		$Sprite2d.texture=load("res://assets/ingame_items/icons/gem_01d.png")
-		audio.stream=sound[5]
-		audio.volume_db = -6
-		if g.sound_on:
-			audio.play()
+	#elif type=="wish":
+		#$Sprite2d.texture=load("res://assets/ingame_items/icons/gem_01d.png")
+		#audio.stream=sound[5]
+		#audio.volume_db = -6
+		#if g.sound_on:
+			#audio.play()
 	elif type=="item":
 		var rn_item_type = drop_items_type.pick_random()
 		var pick = 2
 		if enemy_level>90:
-			pick = drop_items_rarity.pick_random()
+			pick = randi_range(0,4) #inc chances for higher rarity
 		elif enemy_level>50:
-			pick = randi_range(1,2)
-		var item_rarity = drop_items_rarity[pick]
+			pick = randi_range(1,4)
+		elif enemy_level>20:
+			pick = randi_range(2,4)
+		elif enemy_level>10:
+			pick = randi_range(3,4)
+		else:
+			pick = 4
+		#var item_rarity = g.rarity[pick]
 		$Sprite2d.scale=Vector2.ONE*2
-		$Sprite2d.texture=load(create_item(rn_item_type,item_rarity))
+		$Sprite2d.texture=load(create_item(rn_item_type,pick))
 		audio.stream=sound[4]
 		audio.volume_db = -6
 		if g.sound_on:
@@ -78,10 +80,6 @@ func pickup():
 func something():
 	if type=="coin":
 		g.total_gold+=1
-		if get_parent().name=="spawns":
-			get_parent().get_parent().coin_anim()
-		else:
-			get_parent().coin_anim()
 	elif type=="wish":
 		g.wish_count+=1
 
